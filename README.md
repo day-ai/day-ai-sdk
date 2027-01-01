@@ -52,6 +52,23 @@ Then run `/mcp` inside Claude Code and follow the browser sign-in. Add `--scope 
 
 The server supports standard MCP OAuth discovery and dynamic client registration, so clients that implement the MCP authorization spec can connect without extra setup.
 
+**Agent Foundation (a13n)**
+
+Day AI is listed as a built-in remote MCP preset in [Agent Foundation (`a13n`)](https://a13n.dev/integrations/#day-ai). In **Harness UI**, save the following YAML configuration and complete Day AI OAuth sign-in:
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-day-ai
+name: Day AI
+transport:
+  url: https://day.ai/api/mcp
+  oauth:
+    registration: dcr
+```
+
+In **Service Console**, add `https://day.ai/api/mcp` as a remote HTTP MCP server with OAuth.
+
 ---
 
 ## 2. Build an agent
